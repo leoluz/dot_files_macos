@@ -44,6 +44,8 @@
     awscli2
     kubelogin-oidc #kubectl plugin
     bats # Bash Automated Testing System
+    opentofu # tofu, used by argoproj-deployments terraform modules
+    google-cloud-sdk # gcloud
 
     # utils
     ripgrep # Recursively searches directories for a regex pattern

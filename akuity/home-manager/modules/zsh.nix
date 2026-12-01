@@ -62,6 +62,12 @@
       # an interactive shell. Pull the token from Keychain here instead, where it's
       # known to work, and hand it only to this one nvim process's environment.
       nvim = "GH_TOKEN=$(gh auth token) nvim";
+      # Reset the macOS Bluetooth stack without rebooting, for when a forgotten
+      # BLE keyboard won't reconnect. Stale state lives in three places: the
+      # Settings pane caches old devices, BTLEServer keeps a phantom HID device
+      # (and ignores SIGTERM, hence -9), and bluetoothd/secd lose keychain sync.
+      # `;` so a missing process doesn't abort the rest; launchd respawns them.
+      bluetooth-restart = "osascript -e 'quit app \"System Settings\"'; sudo pkill -9 -x BTLEServer; sudo pkill -x bluetoothd; pkill -x secd";
     };
     # Bumps flake.lock to the latest commit of every input (nixpkgs,
     # home-manager, go2one, ...), then switches and prints every package
