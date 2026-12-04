@@ -44,6 +44,7 @@
     awscli2
     kubelogin-oidc #kubectl plugin
     bats # Bash Automated Testing System
+    shellcheck # Static analysis for shell scripts
     opentofu # tofu, used by argoproj-deployments terraform modules
     google-cloud-sdk # gcloud
 
