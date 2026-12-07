@@ -3,6 +3,7 @@
 {
   imports = [
     ./modules/wezterm.nix
+    ./modules/rex.nix
     ./modules/fzf.nix
     ./modules/ssh.nix
     ./modules/git.nix
