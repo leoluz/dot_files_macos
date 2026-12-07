@@ -26,11 +26,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796678820,
-        "narHash": "sha256-d5rCtj0FBkZ11f5lCv48yRWsxDvhIf32j5nKxZxbxKI=",
+        "lastModified": 1796679479,
+        "narHash": "sha256-zdG7CNvdWT0mR6Q78tRAwjdnoadumU5YyVv8K7EBN40=",
         "owner": "leoluz",
         "repo": "go2one",
-        "rev": "80c1b6c30f2cb2dd867ef82e414dbced7ffc0df9",
+        "rev": "61f3fcfd772bce0777b6a15315d770da5e68c1e1",
         "type": "github"
       },
       "original": {
