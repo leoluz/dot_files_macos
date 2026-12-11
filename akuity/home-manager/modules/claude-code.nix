@@ -44,9 +44,10 @@
     mcpServers = {
       github = {
         type = "stdio";
-        command = "npx";
-        args = [ "-y" "@modelcontextprotocol/server-github" ];
-        env = { GITHUB_TOKEN = "$GITHUB_TOKEN"; };
+        # server-github reads GITHUB_PERSONAL_ACCESS_TOKEN; pull it from gh's
+        # keychain login at startup so it works in any terminal (e.g. Rex).
+        command = "sh";
+        args = [ "-c" "GITHUB_PERSONAL_ACCESS_TOKEN=$(gh auth token) exec npx -y @modelcontextprotocol/server-github" ];
       };
 
       # Support week servers (in-cluster .svc hosts require Twingate)
