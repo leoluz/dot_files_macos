@@ -1,4 +1,4 @@
-{ config, pkgs, superpowers, ... }:
+{ config, lib, pkgs, mattpocock-skills, ... }:
 
 let
   # Why: docs/claude-git-1password.md
@@ -116,10 +116,15 @@ in
     # Custom subagents: ~/.claude/agents/<name>.md
     agents = { };
 
-    # Skills: ~/.claude/skills/<name>/, linked from the pinned superpowers input
-    skills = {
-      requesting-code-review = "${superpowers}/skills/requesting-code-review";
-      receiving-code-review = "${superpowers}/skills/receiving-code-review";
-    };
+    # Skills: ~/.claude/skills/<name>/ — every skill the upstream plugin
+    # ships (its plugin.json), so the set follows the pinned input.
+    skills =
+      let
+        plugin = lib.importJSON "${mattpocock-skills}/.claude-plugin/plugin.json";
+      in
+      lib.listToAttrs (map (p: {
+        name = baseNameOf p;
+        value = "${mattpocock-skills}/${p}";
+      }) plugin.skills);
   };
 }

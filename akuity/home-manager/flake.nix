@@ -12,13 +12,13 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     # Source-only input for its Claude Code skills; bumped by hms-update.
-    superpowers = {
-      url = "github:obra/superpowers";
+    mattpocock-skills = {
+      url = "github:mattpocock/skills";
       flake = false;
     };
   };
 
-  outputs = { nixpkgs, home-manager, go2one, superpowers, ... }:
+  outputs = { nixpkgs, home-manager, go2one, mattpocock-skills, ... }:
     let
       system = "aarch64-darwin";
       pkgs = import nixpkgs {
@@ -29,7 +29,7 @@
       homeConfigurations."leoluz" = home-manager.lib.homeManagerConfiguration {
         inherit pkgs;
         modules = [ ./home.nix ];
-        extraSpecialArgs = { inherit go2one superpowers system; };
+        extraSpecialArgs = { inherit go2one mattpocock-skills system; };
       };
     };
 }
