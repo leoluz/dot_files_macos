@@ -1,4 +1,4 @@
-{ config, lib, pkgs, mattpocock-skills, ... }:
+{ config, lib, pkgs, mattpocock-skills, argoproj, ... }:
 
 let
   # Why: docs/claude-git-1password.md
@@ -116,15 +116,23 @@ in
     # Custom subagents: ~/.claude/agents/<name>.md
     agents = { };
 
-    # Skills: ~/.claude/skills/<name>/ — every skill the upstream plugin
-    # ships (its plugin.json), so the set follows the pinned input.
+    # Skills: ~/.claude/skills/<name>/ — every skill the upstream sources
+    # ship, so the set follows the pinned inputs.
     skills =
       let
+        # mattpocock/skills lists its skills in plugin.json.
         plugin = lib.importJSON "${mattpocock-skills}/.claude-plugin/plugin.json";
+        mattpocock = lib.listToAttrs (map (p: {
+          name = baseNameOf p;
+          value = "${mattpocock-skills}/${p}";
+        }) plugin.skills);
+        # argoproj community skills: every subdir of community/skills with a
+        # SKILL.md (its plugin.json just points at the folder).
+        argoDir = "${argoproj}/community/skills";
+        argo = lib.mapAttrs (n: _: "${argoDir}/${n}") (lib.filterAttrs
+          (n: t: t == "directory" && builtins.pathExists "${argoDir}/${n}/SKILL.md")
+          (builtins.readDir argoDir));
       in
-      lib.listToAttrs (map (p: {
-        name = baseNameOf p;
-        value = "${mattpocock-skills}/${p}";
-      }) plugin.skills);
+      mattpocock // argo;
   };
 }

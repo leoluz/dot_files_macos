@@ -1,5 +1,21 @@
 {
   "nodes": {
+    "argoproj": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796657849,
+        "narHash": "sha256-lsEUc8nhWXsug1OKrVJBTrV/Zz6cdW+BvCzkIpPfs9Q=",
+        "owner": "argoproj",
+        "repo": "argoproj",
+        "rev": "dd23318d47a58e9c10491ca55cc85976d7440388",
+        "type": "github"
+      },
+      "original": {
+        "owner": "argoproj",
+        "repo": "argoproj",
+        "type": "github"
+      }
+    },
     "flake-utils": {
       "inputs": {
         "systems": "systems"
@@ -93,6 +109,7 @@
     },
     "root": {
       "inputs": {
+        "argoproj": "argoproj",
         "go2one": "go2one",
         "home-manager": "home-manager",
         "mattpocock-skills": "mattpocock-skills",

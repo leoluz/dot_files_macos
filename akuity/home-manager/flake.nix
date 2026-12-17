@@ -16,9 +16,14 @@
       url = "github:mattpocock/skills";
       flake = false;
     };
+    # Source-only input for the Argo community skills (community/skills).
+    argoproj = {
+      url = "github:argoproj/argoproj";
+      flake = false;
+    };
   };
 
-  outputs = { nixpkgs, home-manager, go2one, mattpocock-skills, ... }:
+  outputs = { nixpkgs, home-manager, go2one, mattpocock-skills, argoproj, ... }:
     let
       system = "aarch64-darwin";
       pkgs = import nixpkgs {
@@ -29,7 +34,7 @@
       homeConfigurations."leoluz" = home-manager.lib.homeManagerConfiguration {
         inherit pkgs;
         modules = [ ./home.nix ];
-        extraSpecialArgs = { inherit go2one mattpocock-skills system; };
+        extraSpecialArgs = { inherit go2one mattpocock-skills argoproj system; };
       };
     };
 }
