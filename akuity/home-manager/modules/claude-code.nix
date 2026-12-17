@@ -54,17 +54,30 @@ in
     };
 
     # Written to ~/.claude/CLAUDE.md — global context/instructions
+    # Terser style, disabled while trying STE. To restore, put back above "## Code review":
+    #   ## Responses
+    #   - Default to short answers: the result first, then at most 3 bullets.
+    #   - No preamble, no recap of the request, no step-by-step narration of what was done.
+    #   - Don't list options you won't pursue; give a recommendation.
+    #   - Still report failures, risks, and skipped steps, in one line each.
+    #   - Give the long version only when asked ("explain", "details").
     context = ''
       Prefer concise commit messages.
       Never add a `Co-Authored-By: Claude ...` trailer (or any other Claude attribution line) to commit messages.
       Always run tests before considering a task done.
 
-      ## Responses
-      - Default to short answers: the result first, then at most 3 bullets.
-      - No preamble, no recap of the request, no step-by-step narration of what was done.
-      - Don't list options you won't pursue; give a recommendation.
-      - Still report failures, risks, and skipped steps, in one line each.
-      - Give the long version only when asked ("explain", "details").
+      ## Writing style: ASD-STE100 (Simplified Technical English)
+      Use STE for all text that people read: code comments, docstrings, READMEs and docs, commit messages, PR bodies, review findings and chat answers. Do not apply STE to code, identifiers, command output or quoted text.
+      - Use one word for one meaning. Use the same term for the same thing every time. Do not use synonyms.
+      - Use common, approved-style words in their simplest meaning. Technical names and technical verbs are allowed.
+      - Keep procedural sentences to 20 words or fewer. Keep descriptive sentences to 25 words or fewer.
+      - Write one instruction per sentence. Use the imperative ("Run the tests"), not "you should".
+      - Use the active voice. Use simple tenses only: present, simple past, simple future.
+      - Do not use "-ing" forms as verbs or nouns. Do not use phrasal verbs if a single verb exists.
+      - Keep "the", "a" and "this". Do not drop articles to save words.
+      - Use no more than 3 nouns in a cluster. If you need more, rewrite with "of" or "for".
+      - Keep each paragraph on one topic and to 6 sentences or fewer.
+      - Start a warning or caution with a short command. Then give the risk.
 
       ## Code review
       When running /code-review or any other code analysis:
